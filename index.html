@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Онлайн-курсы репетитора по математике</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f4f5fb;
+            color: #111827;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px 40px;
+        }
+
+        /* Навбар */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #111827;
+            color: #f9fafb;
+            padding: 10px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+
+        .navbar-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            font-size: 0.95rem;
+        }
+
+        .nav-link {
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 999px;
+            transition: background 0.2s;
+        }
+
+        .nav-link:hover {
+            background: rgba(249,250,251,0.1);
+        }
+
+        /* Хиро */
+        .hero {
+            padding: 30px 0 20px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 2.1rem;
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 16px;
+        }
+
+        .hero-highlight {
+            display: inline-block;
+            background: #eef2ff;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            color: #4338ca;
+            font-weight: 600;
+        }
+
+        .hero-button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.1s, transform 0.1s;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #4338ca;
+            box-shadow: 0 8px 16px rgba(79,70,229,0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .hero-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 18px 18px 14px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.09);
+        }
+
+        .hero-card-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .hero-card-list {
+            font-size: 0.9rem;
+            color: #4b5563;
+            list-style: none;
+        }
+
+        .hero-card-list li {
+            margin-bottom: 4px;
+        }
+
+        /* Общие секции */
+        .section {
+            margin-top: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            border-left: 4px solid #4f46e5;
+            padding-left: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px 16px 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Курсы */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .course-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-top: 3px solid #4f46e5;
+        }
+
+        .course-title {
+            font-weight: 600;
+        }
+
+        .course-meta {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .course-description {
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .course-tags {
+            margin-top: 4px;
+            font-size: 0.8rem;
+            color: #4b5563;
+        }
+
+        .course-tags span {
+            display: inline-block;
+            background: #f3f4ff;
+            border-radius: 999px;
+            padding: 2px 8px;
+            margin: 0 3px 3px 0;
+        }
+
+        .course-footer {
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #4b5563;
+        }
+
+        .course-price {
+            font-weight: 600;
+        }
+
+        /* Детали курса + тест */
+        #course-detail {
+            margin-top: 24px;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .detail-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .detail-badge {
+            font-size: 0.8rem;
+            background: #eef2ff;
+            padding: 4px 10px;
+            border-radius: 999px;
+            color: #4338ca;
+            white-space: nowrap;
+            align-self: flex-start;
+        }
+
+        .detail-columns {
+            display: grid;
+            grid-template-columns: 2.1fr 1.4fr;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .detail-block-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .detail-list {
+            font-size: 0.9rem;
+            color: #374151;
+            padding-left: 16px;
+        }
+
+        .detail-list li {
+            margin-bottom: 4px;
+        }
+
+        /* Тест */
+        .quiz-question {
+            margin-bottom: 10px;
+        }
+
+        .quiz-question-title {
+            font-size: 0.92rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .quiz-options {
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        .quiz-options li {
+            margin-bottom: 3px;
+        }
+
+        .quiz-result {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .quiz-result.ok {
+            color: #15803d;
+        }
+
+        .quiz-result.bad {
+            color: #b91c1c;
+        }
+
+        /* Форма заявки */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1.6fr;
+            gap: 16px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            font-size: 0.95rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.16);
+        }
+
+        #request-status {
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        #request-status.ok {
+            color: #15803d;
+        }
+
+        #request-status.bad {
+            color: #b91c1c;
+        }
+
+        /* Об авторе */
+        .author-card {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .author-photo {
+            flex: 0 0 140px;
+            height: 140px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f9fafb;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 25px rgba(15,23,42,0.35);
+        }
+
+        .author-content {
+            flex: 1 1 220px;
+        }
+
+        .author-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .author-role {
+            font-size: 0.95rem;
+            color: #4b5563;
+            margin-bottom: 8px;
+        }
+
+        .author-text p + p {
+            margin-top: 6px;
+        }
+
+        .author-highlights {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .author-highlights span {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #4338ca;
+        }
+
+        .author-contacts {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .author-contacts a {
+            color: #4f46e5;
+        }
+
+        .author-contacts a:hover {
+            text-decoration: underline;
+        }
+
+        /* SWIPER ИЗОБРАЖЕНИЙ */
+        .swiper-card {
+            position: relative;
+        }
+
+        .swiper-viewport {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e5e7eb;
+        }
+
+        .swiper-image {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .swiper-image.visible {
+            opacity: 1;
+        }
+
+        .swiper-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .swiper-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .swiper-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .swiper-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .swiper-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .swiper-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #d1d5db;
+            cursor: pointer;
+        }
+
+        .swiper-dot.active {
+            background: #4f46e5;
+        }
+
+        /* Подвал */
+        footer {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 0.88rem;
+            color: #6b7280;
+        }
+
+        .footer-links a {
+            color: #4f46e5;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .courses-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навбар -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <div class="logo">MathTutor — онлайн-курсы</div>
+            <div class="nav-links">
+                <span class="nav-link" data-scroll-target="hero">Главная</span>
+                <span class="nav-link" data-scroll-target="gallery-section">Галерея</span>
+                <span class="nav-link" data-scroll-target="courses-section">Курсы</span>
+                <span class="nav-link" data-scroll-target="course-detail">Тест</span>
+                <span class="nav-link" data-scroll-target="request-section">Заявка</span>
+                <span class="nav-link" data-scroll-target="author-section">Об авторе</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <section id="hero" class="hero">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-highlight">Репетитор по математике — Аманов Довлет</div>
+                    <h1 class="hero-title">Онлайн-курсы и индивидуальные занятия для 5–11 классов</h1>
+                    <p class="hero-subtitle">
+                        Подготовка к контрольным, ОГЭ и ЕГЭ, повторение школьной программы и углублённое изучение математики.
+                        Выберите курс, пройдите мини-тест и оставьте заявку — без регистрации и лишних сложностей.
+                    </p>
+                    <div class="hero-button-row">
+                        <button class="btn btn-primary" data-scroll-target="courses-section">Выбрать курс</button>
+                        <button class="btn btn-secondary" data-scroll-target="request-section">Оставить заявку</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="hero-card">
+                        <div class="hero-card-title">Что вы получаете:</div>
+                        <ul class="hero-card-list">
+                            <li>• Структурированные мини-курсы по ключевым темам.</li>
+                            <li>• Примеры, разбор типичных ошибок и домашние задания.</li>
+                            <li>• Мини-тесты для самопроверки по каждому курсу.</li>
+                            <li>• Личные рекомендации после заявки.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SWIPER (галерея изображений) -->
+        <section id="gallery-section" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Галерея</h2>
+                <div class="section-subtitle">Просто картинки — листай стрелками или свайпом</div>
+            </div>
+            <div class="card swiper-card">
+                <div id="swiper-viewport" class="swiper-viewport">
+                    <img id="swiper-image" class="swiper-image" src="" alt="Галерея">
+                </div>
+                <div class="swiper-controls">
+                    <div class="swiper-buttons">
+                        <button id="swiper-prev" class="swiper-btn" type="button">&#8249;</button>
+                        <button id="swiper-next" class="swiper-btn" type="button">&#8250;</button>
+                    </div>
+                    <div id="swiper-dots" class="swiper-dots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция курсов -->
+        <section id="courses-section" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Курсы</h2>
+                <div class="section-subtitle">Выберите курс, нажмите «Подробнее» и пройдите мини-тест.</div>
+            </div>
+            <div id="courses-list" class="courses-grid">
+                <!-- Курсы будут подставлены JS -->
+            </div>
+        </section>
+
+        <!-- Детали курса и тест -->
+        <section id="course-detail" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Детали курса и тест</h2>
+                <div class="section-subtitle">Нажмите «Подробнее» на любом курсе, чтобы увидеть программу и пройти тест.</div>
+            </div>
+            <div id="course-detail-content" class="card">
+                <p style="font-size:0.95rem; color:#4b5563;">
+                    Пока курс не выбран. Нажмите кнопку «Подробнее» на одном из курсов выше, чтобы посмотреть программу
+                    и пройти мини-тест для самопроверки.
+                </p>
+            </div>
+        </section>
+
+        <!-- Заявка -->
+        <section id="request-section" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Оставить заявку</h2>
+                <div class="section-subtitle">Без регистрации. Просто введите контакты — я свяжусь с вами.</div>
+            </div>
+            <div class="card">
+                <div class="form-grid">
+                    <form id="request-form">
+                        <div class="form-row">
+                            <label for="req-name">Имя</label>
+                            <input type="text" id="req-name" name="name" placeholder="Ваше имя">
+                        </div>
+                        <div class="form-row">
+                            <label for="req-contact">Контакт (телефон или email)</label>
+                            <input type="text" id="req-contact" name="contact" placeholder="+7... или example@mail.ru">
+                        </div>
+                        <div class="form-row">
+                            <label for="req-course">Интересующий курс</label>
+                            <select id="req-course" name="course"></select>
+                        </div>
+                        <div class="form-row">
+                            <label for="req-message">Сообщение</label>
+                            <textarea id="req-message" name="message" rows="4" placeholder="Класс ученика, цель занятий, удобное время..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+                        <div id="request-status"></div>
+                    </form>
+                    <div>
+                        <p style="font-size:0.9rem; color:#4b5563; margin-bottom:8px;">
+                            После отправки заявки вы увидите подтверждение прямо на странице.
+                            Регистрация не требуется — достаточно указать контакт для связи.
+                        </p>
+                        <p style="font-size:0.9rem; color:#4b5563;">
+                            <strong>Важно:</strong> эта демо-страница не отправляет данные на сервер. В реальном проекте форму можно
+                            подключить к боту в Telegram, Google-форме, почте или серверу, который будет принимать заявки.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Об авторе -->
+        <section id="author-section" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Об авторе</h2>
+                <div class="section-subtitle">Кто создал курсы и ведёт занятия</div>
+            </div>
+            <div class="card author-card">
+                <div class="author-photo">
+                    II
+                </div>
+                <div class="author-content">
+                    <div class="author-name">Аманов Довлет</div>
+                    <div class="author-role">Репетитор по математике, автор курсов MathTutor</div>
+                    <div class="author-text" style="font-size:0.9rem; color:#374151;">
+                        <p>Я работаю репетитором по математике более 7 лет и помог десяткам учеников
+                            улучшить оценки, успешно сдать ОГЭ и ЕГЭ и просто перестать бояться математики.</p>
+                        <p>Окончил(а) профильный педагогический вуз, регулярно прохожу курсы повышения квалификации
+                            и обновляю материалы в соответствии с актуальными экзаменационными требованиями.</p>
+                        <p>На занятиях делаю упор на понятные объяснения, отработку типичных ошибок и развитие уверенности
+                            при решении задач разного уровня сложности.</p>
+                    </div>
+                    <div class="author-highlights">
+                        <span>7+ лет опыта</span>
+                        <span>Подготовка к ОГЭ и ЕГЭ</span>
+                        <span>Индивидуальные программы</span>
+                    </div>
+                    <div class="author-contacts">
+                        Для вопросов и записи: <br>
+                        Телефон: <a href="tel:+79991234567">+7 (999) 123-45-67</a> ·
+                        Telegram: <a href="https://t.me/your_tg_username" target="_blank">@your_tg_username</a> ·
+                        Email: <a href="mailto:math.tutor@example.com">math.tutor@example.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div>Репетитор по математике — Аманов Довлет</div>
+            <div class="footer-links">
+                Телефон: <a href="tel:+79991234567">+7 (999) 123-45-67</a> ·
+                Telegram: <a href="https://t.me/your_tg_username" target="_blank">@your_tg_username</a> ·
+                Email: <a href="mailto:math.tutor@example.com">math.tutor@example.com</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        /* ---------- ДАННЫЕ КУРСОВ ---------- */
+        const courses = [
+            {
+                id: "base-5-7",
+                title: "Базовая математика 5–7 класс",
+                level: "5–7 класс",
+                duration: "8 занятий",
+                price: "1200 ₽ / 60 мин",
+                shortDescription: "Повторение ключевых тем, работа с ошибками и уверенная подготовка к контрольным.",
+                tags: ["Повторение программы", "Домашние задания", "Контрольные"],
+                topics: [
+                    "Дроби и действия с ними",
+                    "Порядок действий и скобки",
+                    "Проценты и пропорции",
+                    "Уравнения начального уровня",
+                    "Задачи на логику и смекалку"
+                ],
+                quiz: [
+                    {
+                        question: "Чему равно 1/2 + 1/4?",
+                        options: ["1/6", "3/4", "1/8", "2/4"],
+                        correctIndex: 1
+                    },
+                    {
+                        question: "Найдите 10% от числа 200.",
+                        options: ["2", "10", "20", "200"],
+                        correctIndex: 2
+                    },
+                    {
+                        question: "Решите уравнение: x + 7 = 15.",
+                        options: ["x = 8", "x = 22", "x = -8", "x = 2"],
+                        correctIndex: 0
+                    }
+                ]
+            },
+            {
+                id: "algebra-oge",
+                title: "Алгебра и ОГЭ по математике",
+                level: "8–9 класс",
+                duration: "12 занятий",
+                price: "1500 ₽ / 60 мин",
+                shortDescription: "Системная подготовка к ОГЭ: от теории до решения вариантов.",
+                tags: ["ОГЭ", "Алгебра", "Варианты"],
+                topics: [
+                    "Линейные уравнения и системы",
+                    "Квадратные уравнения и формулы корней",
+                    "Функции и графики",
+                    "Проценты, задачи на движение и работу",
+                    "Полноценная работа с демо-вариантами ОГЭ"
+                ],
+                quiz: [
+                    {
+                        question: "Решите уравнение: 2x − 6 = 0.",
+                        options: ["x = 3", "x = 6", "x = -3", "x = 12"],
+                        correctIndex: 0
+                    },
+                    {
+                        question: "Корни квадратного уравнения находятся по формуле:",
+                        options: [
+                            "x = −b ± √D / 2a",
+                            "x = b ± √D / 2",
+                            "x = −b ± √(ac) / 2a",
+                            "x = −b ± √(a + c)"
+                        ],
+                        correctIndex: 0
+                    },
+                    {
+                        question: "Функция y = 2x + 1 — это:",
+                        options: ["Квадратичная", "Линейная", "Обратная пропорциональность", "Степенная"],
+                        correctIndex: 1
+                    }
+                ]
+            },
+            {
+                id: "geometry",
+                title: "Геометрия без страха",
+                level: "7–11 класс",
+                duration: "10 занятий",
+                price: "1500 ₽ / 60 мин",
+                shortDescription: "Треугольники, окружности, доказательства и сложные задачи с разбором.",
+                tags: ["Геометрия", "Теоремы", "Доказательства"],
+                topics: [
+                    "Признаки и свойства равенства треугольников",
+                    "Параллельные прямые и углы",
+                    "Окружность и вписанные углы",
+                    "Площади фигур и задачи на них",
+                    "Подготовка к задачам повышенной сложности"
+                ],
+                quiz: [
+                    {
+                        question: "Сумма углов треугольника равна:",
+                        options: ["90°", "120°", "180°", "360°"],
+                        correctIndex: 2
+                    },
+                    {
+                        question: "Прямой угол равен:",
+                        options: ["30°", "45°", "60°", "90°"],
+                        correctIndex: 3
+                    },
+                    {
+                        question: "Какой отрезок называется высотой треугольника?",
+                        options: [
+                            "Отрезок, соединяющий вершину с серединой противоположной стороны",
+                            "Отрезок, соединяющий вершины треугольника",
+                            "Перпендикуляр из вершины к противоположной стороне",
+                            "Отрезок между серединами сторон"
+                        ],
+                        correctIndex: 2
+                    }
+                ]
+            },
+            {
+                id: "ege-profile",
+                title: "ЕГЭ профильный уровень",
+                level: "10–11 класс",
+                duration: "16 занятий",
+                price: "1800 ₽ / 60 мин",
+                shortDescription: "Полный разбор заданий профиля: от простых до задач 18 и 19.",
+                tags: ["ЕГЭ", "Профиль", "Сложные задачи"],
+                topics: [
+                    "Задания 1–12: базовая часть, быстрое решение",
+                    "Планиметрия и стереометрия",
+                    "Вероятность и статистика",
+                    "Параметры и неравенства",
+                    "Задачи 18 и 19 с подробным разбором"
+                ],
+                quiz: [
+                    {
+                        question: "Если функция возрастает на промежутке, то её производная на этом промежутке:",
+                        options: ["Отрицательна", "Равна нулю", "Положительна", "Не существует"],
+                        correctIndex: 2
+                    },
+                    {
+                        question: "Как называется фигура, используемая в планиметрической задаче ЕГЭ чаще всего?",
+                        options: ["Треугольник", "Трапеция", "Круг", "Ромб"],
+                        correctIndex: 0
+                    },
+                    {
+                        question: "Вероятность всегда лежит в пределах:",
+                        options: ["От 0 до 10", "От −1 до 1", "От 0 до 1", "От −10 до 10"],
+                        correctIndex: 2
+                    }
+                ]
+            },
+            {
+                id: "intensive",
+                title: "Интенсив перед экзаменом",
+                level: "8–11 класс",
+                duration: "5 занятий",
+                price: "2000 ₽ / 90 мин",
+                shortDescription: "Краткое повторение основных тем перед ОГЭ или ЕГЭ, разбор последних вариантов.",
+                tags: ["Интенсив", "Повторение", "Экзамен"],
+                topics: [
+                    "Быстрое повторение формул и ключевых тем",
+                    "Разбор частых ошибок учеников",
+                    "Решение вариантов в формате реального экзамена",
+                    "Стратегия распределения времени на экзамене",
+                    "Ответы на вопросы и индивидуальные рекомендации"
+                ],
+                quiz: [
+                    {
+                        question: "Что лучше делать в начале экзамена?",
+                        options: [
+                            "Сразу решать самые сложные задачи",
+                            "Быстро решить простые задания для разогрева",
+                            "Половину времени сидеть и думать о жизни",
+                            "Сразу сдавать работу"
+                        ],
+                        correctIndex: 1
+                    },
+                    {
+                        question: "Что важно взять с собой на экзамен кроме паспорта?",
+                        options: [
+                            "Калькулятор и шпаргалки",
+                            "Список формул на листочке",
+                            "Разрешённые принадлежности (ручки, линейка и т.д.)",
+                            "Телефон для поиска ответов"
+                        ],
+                        correctIndex: 2
+                    }
+                ]
+            }
+        ];
+
+        const coursesListEl = document.getElementById("courses-list");
+        const courseDetailContentEl = document.getElementById("course-detail-content");
+        const requestCourseSelectEl = document.getElementById("req-course");
+
+        function renderCourses() {
+            coursesListEl.innerHTML = "";
+            courses.forEach(course => {
+                const card = document.createElement("div");
+                card.className = "card course-card";
+                card.innerHTML = `
+                    <div class="course-title">${course.title}</div>
+                    <div class="course-meta">${course.level} · ${course.duration}</div>
+                    <div class="course-description">${course.shortDescription}</div>
+                    <div class="course-tags">
+                        ${course.tags.map(t => `<span>${t}</span>`).join(" ")}
+                    </div>
+                    <div class="course-footer">
+                        <span class="course-price">${course.price}</span>
+                        <button class="btn btn-secondary btn-course-detail" data-course-id="${course.id}">
+                            Подробнее
+                        </button>
+                    </div>
+                `;
+                coursesListEl.appendChild(card);
+            });
+        }
+
+        function fillRequestCourseSelect() {
+            requestCourseSelectEl.innerHTML = "";
+            courses.forEach(course => {
+                const opt = document.createElement("option");
+                opt.value = course.id;
+                opt.textContent = course.title;
+                requestCourseSelectEl.appendChild(opt);
+            });
+        }
+
+        function showCourseDetail(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (!course) return;
+
+            const topicsHtml = course.topics.map(t => `<li>${t}</li>`).join("");
+            const quizHtml = course.quiz.map((q, index) => `
+                <div class="quiz-question">
+                    <div class="quiz-question-title">Вопрос ${index + 1}. ${q.question}</div>
+                    <ul class="quiz-options">
+                        ${q.options.map((opt, optIndex) => `
+                            <li>
+                                <label>
+                                    <input type="radio" name="q${index}" value="${optIndex}">
+                                    ${opt}
+                                </label>
+                            </li>
+                        `).join("")}
+                    </ul>
+                </div>
+            `).join("");
+
+            courseDetailContentEl.innerHTML = `
+                <div class="detail-header">
+                    <div>
+                        <div class="detail-title">${course.title}</div>
+                        <div style="font-size:0.9rem; color:#4b5563;">
+                            Уровень: ${course.level} · Длительность: ${course.duration} · 
+                            <strong>${course.price}</strong>
+                        </div>
+                    </div>
+                    <div class="detail-badge">Мини-тест по курсу</div>
+                </div>
+                <div class="detail-columns">
+                    <div>
+                        <div class="detail-block-title">Что будет на курсе</div>
+                        <ul class="detail-list">
+                            ${topicsHtml}
+                        </ul>
+                        <p style="font-size:0.9rem; color:#4b5563; margin-top:8px;">
+                            После прохождения курса вы получите чёткое понимание основных тем и список рекомендаций 
+                            по дальнейшей подготовке.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="detail-block-title">Мини-тест для самопроверки</div>
+                        <form id="quiz-form">
+                            ${quizHtml}
+                            <button type="submit" class="btn btn-primary" style="margin-top:4px;">
+                                Проверить результат
+                            </button>
+                            <div id="quiz-result" class="quiz-result"></div>
+                        </form>
+                    </div>
+                </div>
+                <div style="margin-top:10px; font-size:0.85rem; color:#6b7280;">
+                    Чтобы записаться на этот курс, заполните форму внизу страницы и выберите курс 
+                    «${course.title}» в списке.
+                </div>
+            `;
+
+            const quizForm = document.getElementById("quiz-form");
+            const quizResultEl = document.getElementById("quiz-result");
+            quizForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                let correct = 0;
+                let answered = 0;
+
+                course.quiz.forEach((q, index) => {
+                    const radios = quizForm.querySelectorAll(`input[name="q${index}"]`);
+                    let selected = null;
+                    radios.forEach(r => {
+                        if (r.checked) selected = parseInt(r.value, 10);
+                    });
+                    if (selected !== null) {
+                        answered++;
+                        if (selected === q.correctIndex) correct++;
+                    }
+                });
+
+                if (answered < course.quiz.length) {
+                    quizResultEl.textContent = "Ответьте на все вопросы, чтобы увидеть результат.";
+                    quizResultEl.className = "quiz-result bad";
+                    return;
+                }
+
+                const total = course.quiz.length;
+                const percent = Math.round(correct / total * 100);
+                quizResultEl.className = "quiz-result " + (percent >= 70 ? "ok" : "bad");
+                quizResultEl.textContent = `Ваш результат: ${correct} из ${total} (${percent}%). ` +
+                    (percent >= 70 ? "Отлично! Продолжайте в том же духе." : "Есть над чем поработать — разберём это на занятиях.");
+            });
+
+            document.getElementById("course-detail").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function setupScrollLinks() {
+            const elements = document.querySelectorAll("[data-scroll-target]");
+            elements.forEach(el => {
+                el.addEventListener("click", () => {
+                    const targetId = el.getAttribute("data-scroll-target");
+                    const target = document.getElementById(targetId);
+                    if (target) target.scrollIntoView({ behavior: "smooth" });
+                });
+            });
+        }
+
+        function setupCourseDetailButtons() {
+            coursesListEl.addEventListener("click", (e) => {
+                const btn = e.target.closest(".btn-course-detail");
+                if (!btn) return;
+                const courseId = btn.getAttribute("data-course-id");
+                showCourseDetail(courseId);
+                requestCourseSelectEl.value = courseId;
+            });
+        }
+
+        function setupRequestForm() {
+            const form = document.getElementById("request-form");
+            const statusEl = document.getElementById("request-status");
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("req-name").value.trim();
+                const contact = document.getElementById("req-contact").value.trim();
+                const message = document.getElementById("req-message").value.trim();
+                const courseId = document.getElementById("req-course").value;
+                const course = courses.find(c => c.id === courseId);
+
+                if (!name || !contact) {
+                    statusEl.textContent = "Пожалуйста, укажите имя и контакт для связи.";
+                    statusEl.className = "bad";
+                    return;
+                }
+
+                statusEl.textContent = `Заявка отправлена! 
+Я свяжусь с вами по указанному контакту по поводу курса «${course ? course.title : ""}».`;
+                statusEl.className = "ok";
+                document.getElementById("req-message").value = "";
+            });
+        }
+
+        /* ---------- SWIPER (только изображения) ---------- */
+
+        // Можно заменить на свои картинки (локальные файлы или другие ссылки)
+        const swiperImages = [
+            {
+                src: "aa.png",
+                alt: "Учебный процесс"
+            },
+            {
+                src: "geo.png",
+                alt: "Подготовка к экзамену"
+            },
+            {
+                src: "KFU.png",
+                alt: "Онлайн-занятие"
+            },
+            {
+                src: "mat.png",
+                alt: "Решение задач по математике"
+            }
+        ];
+
+        const swiperImageEl = document.getElementById("swiper-image");
+        const swiperDotsEl = document.getElementById("swiper-dots");
+        const swiperPrevBtn = document.getElementById("swiper-prev");
+        const swiperNextBtn = document.getElementById("swiper-next");
+        const swiperViewportEl = document.getElementById("swiper-viewport");
+
+        let swiperIndex = 0;
+
+        function renderSwiper() {
+            const item = swiperImages[swiperIndex];
+            swiperImageEl.classList.remove("visible");
+            // Небольшая задержка, чтобы сработал fade
+            setTimeout(() => {
+                swiperImageEl.src = item.src;
+                swiperImageEl.alt = item.alt;
+                swiperImageEl.classList.add("visible");
+            }, 50);
+
+            swiperDotsEl.innerHTML = "";
+            swiperImages.forEach((_, i) => {
+                const dot = document.createElement("div");
+                dot.className = "swiper-dot" + (i === swiperIndex ? " active" : "");
+                dot.dataset.index = i;
+                swiperDotsEl.appendChild(dot);
+            });
+        }
+
+        function swiperNext() {
+            swiperIndex = (swiperIndex + 1) % swiperImages.length;
+            renderSwiper();
+        }
+
+        function swiperPrev() {
+            swiperIndex = (swiperIndex - 1 + swiperImages.length) % swiperImages.length;
+            renderSwiper();
+        }
+
+        function setupSwiper() {
+            renderSwiper();
+
+            swiperNextBtn.addEventListener("click", swiperNext);
+            swiperPrevBtn.addEventListener("click", swiperPrev);
+
+            swiperDotsEl.addEventListener("click", (e) => {
+                const dot = e.target.closest(".swiper-dot");
+                if (!dot) return;
+                swiperIndex = parseInt(dot.dataset.index, 10);
+                renderSwiper();
+            });
+
+            // свайп пальцем
+            let startX = null;
+
+            swiperViewportEl.addEventListener("touchstart", (e) => {
+                if (e.touches.length === 1) {
+                    startX = e.touches[0].clientX;
+                }
+            });
+
+            swiperViewportEl.addEventListener("touchend", (e) => {
+                if (startX === null) return;
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 40) {
+                    if (dx < 0) swiperNext(); else swiperPrev();
+                }
+                startX = null;
+            });
+        }
+
+        /* ---------- ИНИЦИАЛИЗАЦИЯ ---------- */
+        renderCourses();
+        fillRequestCourseSelect();
+        setupScrollLinks();
+        setupCourseDetailButtons();
+        setupRequestForm();
+        setupSwiper();
+    </script>
+</body>
+</html>
